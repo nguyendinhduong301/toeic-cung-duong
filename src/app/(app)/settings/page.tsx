@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { Settings, Palette, Trash2, ShieldCheck, Upload } from "lucide-react";
 import { useAppStore } from "@/store/useAppStore";
@@ -28,6 +28,10 @@ export default function SettingsPage() {
 
   const currentAccount = accounts.find((a) => a.id === currentUserId);
   const [name, setName] = useState(currentAccount?.name || onboarding.learnerName);
+
+  useEffect(() => {
+    setName(currentAccount?.name || onboarding.learnerName);
+  }, [currentAccount?.name, onboarding.learnerName]);
   const [newPass, setNewPass] = useState("");
   const [resetOpen, setResetOpen] = useState(false);
 

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -30,6 +30,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const settings = useAppStore((s) => s.settings);
   const updateSettings = useAppStore((s) => s.updateSettings);
@@ -43,9 +48,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const pomoRemainingSec = useMusicStore((s) => s.pomoRemainingSec);
   const pomoMode = useMusicStore((s) => s.pomoMode);
 
-  const streak = calculateStreak(activeDates);
-  const currentAccount = accounts.find((a) => a.id === currentUserId);
-  const displayName = currentAccount?.name || onboarding.learnerName || "Bạn học viên";
+  const streak = mounted ? calculateStreak(activeDates) : 0;
+  const currentAccount = mounted ? accounts.find((a) => a.id === currentUserId) : undefined;
+  const displayName = mounted ? (currentAccount?.name || onboarding.learnerName || "Bạn học viên") : "Bạn học viên";
+  const displayXp = mounted ? xp : 0;
+  const isDark = mounted ? settings.darkMode : false;
+  const showPomo = mounted && pomoRunning;
 
   const mobileTabs = [
     { label: "Tổng quan", href: "/dashboard", icon: LayoutDashboard },
@@ -105,7 +113,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </div>
 
           <div className="flex items-center gap-2">
-            {pomoRunning && (
+            {showPomo && (
               <Link
                 href="/study-space"
                 className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 border border-primary/25 px-3 py-1 text-xs font-bold text-primary"
@@ -130,16 +138,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               title="Tổng XP tích lũy thực tế"
             >
               <Zap className="h-3.5 w-3.5 fill-current" />
-              {xp} XP
+              {displayXp} XP
             </Link>
 
             <button
               type="button"
               onClick={() => updateSettings({ darkMode: !settings.darkMode })}
               className="rounded-xl border border-border p-2 text-muted-foreground hover:bg-muted hover:text-foreground"
-              aria-label={settings.darkMode ? "Chuyển sang giao diện sáng" : "Chuyển sang giao diện tối"}
+              aria-label={isDark ? "Chuyển sang giao diện sáng" : "Chuyển sang giao diện tối"}
             >
-              {settings.darkMode ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+              {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
             </button>
 
             {currentAccount ? (

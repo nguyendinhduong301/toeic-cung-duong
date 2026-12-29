@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
   ResponsiveContainer,
@@ -38,6 +38,11 @@ import { DICTATION_LESSONS } from "@/data/dictation-lessons";
 
 export default function DashboardPage() {
   const [range, setRange] = useState<7 | 30>(7);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
   const {
     onboarding,
     accounts,
@@ -152,6 +157,21 @@ export default function DashboardPage() {
       cta: "Làm Mini Test",
     };
   }, [dueReviewCount, dictationAttempts.length, weakest]);
+
+  if (!mounted) {
+    return (
+      <div className="space-y-6 animate-pulse">
+        <Card className="h-40 bg-muted/40" />
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <Card className="h-24 bg-muted/40" />
+          <Card className="h-24 bg-muted/40" />
+          <Card className="h-24 bg-muted/40" />
+          <Card className="h-24 bg-muted/40" />
+        </div>
+        <Card className="h-72 bg-muted/40" />
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-6">
