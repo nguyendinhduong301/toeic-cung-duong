@@ -93,3 +93,12 @@ export function parseCSV(text: string): string[][] {
   if (row.some((c) => c.length > 0)) rows.push(row);
   return rows;
 }
+
+export function getOxfordDictionaryUrl(word: string): string {
+  const slug = word
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9\s-]/g, "")
+    .replace(/\s+/g, "-");
+  return `https://www.oxfordlearnersdictionaries.com/definition/english/${encodeURIComponent(slug)}`;
+}

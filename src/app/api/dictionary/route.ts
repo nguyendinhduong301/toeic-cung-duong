@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { VOCABULARY_BANK } from "@/data/vocabulary";
-import { getOxfordDictionaryUrl } from "@/lib/speech";
+import { getOxfordDictionaryUrl } from "@/lib/utils";
 import { levenshteinDistance } from "@/lib/dictation";
 
 export async function GET(req: NextRequest) {
