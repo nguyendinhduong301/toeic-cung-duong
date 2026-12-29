@@ -1,10 +1,38 @@
-node_modules
-.next
-out
-.env.local
-.env*.local
+# Dependencies
+node_modules/
+/.pnp
+.pnp.js
+
+# Next.js build outputs
+/.next/
+/out/
+/build/
+
+# Testing & coverage
+/coverage/
+/playwright-report/
+/test-results/
+blob-report/
+
+# Misc & OS files
+.DS_Store
+Thumbs.db
+*.pem
+*.key
+*.log
 npm-debug.log*
-playwright-report
-test-results
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Environment variables & secrets (NEVER commit real credentials)
+.env
+.env.*
+!.env.example
+
+# Vercel
+.vercel/
+
+# TypeScript
 *.tsbuildinfo
 next-env.d.ts
